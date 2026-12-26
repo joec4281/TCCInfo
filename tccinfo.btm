@@ -29,13 +29,22 @@ iff %1 eq git then
   quit 
 endiff
 
-echo    _admin: %_admin %@char[9] %{which _admin}
-echo _elevated: %_elevated %@char[9] %{which _elevated}
-echo   _parent: %_parent
-echo   _conpty: %_conpty %@char[9] %{which _conpty}
-echo  _cmdspec: %_cmdspec 
-echo     _ansi: %_ansi
-echo    _tctab: %_tctab %@if[%_tctab eq 1,Running in a TCMD Tab,Not running in a TCMD Tab]
+echo       _admin: %_admin %@char[9] %{which _admin}
+echo    _elevated: %_elevated %@char[9] %{which _elevated}
+echo      _parent: %_parent
+echo      _conpty: %_conpty %@char[9] %{which _conpty}
+echo     _cmdspec: %_cmdspec 
+echo        _ansi: %_ansi
+echo       _tctab: %_tctab %@if[%_tctab eq 1,Running in a TCMD Tab,Not running in a TCMD Tab]
+
+:: _conwin is from the PopupFix plugin
+:: https://charlesdye.net/plugins/popupfix.html
+iff exist e:\utils\popupfix.dll then
+  if not plugin popupfix plugin /l e:\utils\popupfix.dll
+  if isplugin _conwin      echo      _conwin: %_conwin
+  if isplugin _conwinclass echo _conwinclass: %_conwinclass
+  if isplugin _winterm     echo     _winterm: %_winterm 
+endiff
 
 :: start TCC /... to display DEBUG dialog boxes.
 
@@ -43,13 +52,13 @@ echo    _tctab: %_tctab %@if[%_tctab eq 1,Running in a TCMD Tab,Not running in a
 :: https://charlesdye.net/plugins/mywindow.html
 iff exist e:\utils\MyWindow.dll then
   if not plugin MyWindow plugin /l e:\utils\MyWindow.dll
-  if isplugin _contype echo  _contype: %_contype
+  if isplugin _contype echo     _contype: %_contype
 endiff
 set WT=N
 if defined WT_PROFILE_ID set WT=Y
 if defined WT_SESSION set WT=Y
-if %WT=Y echo        WT: Windows Terminal
-if %WT=N echo        WT: Not running in Windows Terminal
+if %WT=Y echo           WT: Windows Terminal
+if %WT=N echo           WT: Not running in Windows Terminal
 ver
 chcp 
 
